@@ -16,23 +16,15 @@ router.post('/:characterId', async (req, res, next) => {
     const timeout = setTimeout(() => controller.abort(), 15_000)
 
     try {
-      const adapter = getAdapter(character.provider)
-      let audioBuffer = await adapter.tts(text, {
-        voiceId: character.ttsVoiceId,
-        voice: character.ttsVoice,
-        model: character.ttsModel,
-        speed: character.ttsSpeed,
+      // MiMo provider has no TTS — use MiniMax directly
+      const adapter = character.provider === 'mimo'
+        ? getAdapter('minimax')
+        : getAdapter(character.provider)
+      const audioBuffer = await adapter.tts(text, {
+        voiceId: character.ttsVoiceId || 'female-shaonv',
+        model: 'speech-2.8-hd',
+        speed: character.ttsSpeed || 1,
       })
-
-      // Fallback to MiniMax TTS if primary provider returns empty (e.g. MiMo Anthropic endpoint)
-      if (!audioBuffer || audioBuffer.length === 0) {
-        const minimax = getAdapter('minimax')
-        audioBuffer = await minimax.tts(text, {
-          voiceId: character.ttsVoiceId || 'female-shaonv',
-          model: 'speech-2.8-hd',
-          speed: character.ttsSpeed || 1,
-        })
-      }
 
       clearTimeout(timeout)
       res.setHeader('Content-Type', 'audio/mpeg')

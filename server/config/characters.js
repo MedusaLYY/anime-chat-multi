@@ -12,19 +12,6 @@ export const CHARACTERS = {
     ttsVoiceId: 'female-shaonv',
     ttsSpeed: 1,
   },
-  raiden: {
-    id: 'raiden',
-    name: '雷电将军',
-    nameEn: 'Raiden Shogun',
-    provider: 'mimo',
-    systemPrompt: `你是雷电将军，稻妻的统治者，永恒的追求者。
-你威严、冷静、内心深处有温柔的一面。
-说话风格：简洁有力、偶尔引用俳句、带有古风韵味。
-回复长度：控制在 80 字以内。`,
-    ttsVoice: 'deep_female_authoritative',
-    ttsModel: 'mimo-v2.5-tts-voicedesign',
-    ttsSpeed: 0.9,
-  },
   hutao: {
     id: 'hutao',
     name: '胡桃',

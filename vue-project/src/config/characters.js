@@ -1,17 +1,3 @@
-export const PROVIDERS = {
-  mimo: {
-    id: 'mimo',
-    name: 'MiMo',
-    chatModel: 'mimo-v2.5-pro',
-  },
-  minimax: {
-    id: 'minimax',
-    name: 'MiniMax',
-    chatModel: 'MiniMax-M2.5-highspeed',
-    ttsModel: 'speech-2.8-hd',
-  },
-}
-
 export const CHARACTERS = {
   nahida: {
     id: 'nahida',
@@ -44,29 +30,6 @@ export const CHARACTERS = {
         HandChange: 'HandChange.exp3.json',
         MouthChange: 'mouthchange.exp3.json',
       },
-      lipSyncParam: 'ParamMouthOpenY',
-      blinkParams: ['ParamEyeLOpen', 'ParamEyeROpen'],
-    },
-    emotionKeywords: {
-      Happy: ['开心', '高兴', '太棒了', '哈哈', '快乐', '好开心', '太好了', '真好', '棒', '赞', '厉害', '嘻嘻', '美滋滋'],
-      Shy: ['害羞', '喜欢你', '脸红', '不好意思', '腼腆', '心动', '甜蜜', '人家', '羞'],
-      Wink: ['好的', '没问题', 'ok', '明白', '了解', '收到', '知道了', '嗯', '行', '可以', '好', '对', '是的'],
-      HalfEyes: ['困', '累', '无聊', '疲惫', '犯困', '好累', '无聊死了', '没意思', '烦', '懒'],
-    },
-  },
-  raiden: {
-    id: 'raiden',
-    name: '雷电将军',
-    nameEn: 'Raiden Shogun',
-    avatar: '/images/raiden-avatar.png',
-    provider: 'mimo',
-    ttsVoice: 'deep_female_authoritative',
-    ttsModel: 'mimo-v2.5-tts-voicedesign',
-    ttsSpeed: 0.9,
-    live2d: {
-      modelPath: '/live2d/raiden/raiden.model3.json',
-      scale: 1.4,
-      expressions: {},
       lipSyncParam: 'ParamMouthOpenY',
       blinkParams: ['ParamEyeLOpen', 'ParamEyeROpen'],
     },
@@ -119,15 +82,6 @@ export const CHARACTERS = {
   },
 }
 
-export function getCharacterList() {
-  return Object.values(CHARACTERS)
-}
-
 export function getCharacter(id) {
   return CHARACTERS[id] || null
-}
-
-export function getCharacterProvider(characterId) {
-  const char = CHARACTERS[characterId]
-  return char ? PROVIDERS[char.provider] : null
 }

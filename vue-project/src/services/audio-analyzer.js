@@ -69,12 +69,3 @@ export class AudioAnalyzer {
   }
 }
 
-export function initAudioOnUserGesture() {
-  const handler = () => {
-    ensureContext()
-    document.removeEventListener('click', handler)
-    document.removeEventListener('keydown', handler)
-  }
-  document.addEventListener('click', handler, { once: true })
-  document.addEventListener('keydown', handler, { once: true })
-}

@@ -106,9 +106,4 @@ export class MiMoAdapter extends LLMAdapter {
     return res
   }
 
-  async tts(text, voiceConfig = {}) {
-    // MiMo TTS not available via Anthropic endpoint
-    // Return empty buffer — caller should handle gracefully
-    return Buffer.alloc(0)
-  }
 }

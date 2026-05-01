@@ -90,8 +90,7 @@ watch(
 }
 
 .message.nahida,
-.message.hutao,
-.message.raiden {
+.message.hutao {
   align-self: flex-start;
 }
 
@@ -146,8 +145,7 @@ watch(
 }
 
 .message.nahida .bubble,
-.message.hutao .bubble,
-.message.raiden .bubble {
+.message.hutao .bubble {
   background: var(--color-ai-msg);
   border-bottom-left-radius: 4px;
 }
